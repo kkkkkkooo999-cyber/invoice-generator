@@ -1,0 +1,9 @@
+The printable invoice layout is a redesign of Sparksuite’s
+simple-html-invoice-template (MIT, Copyright 2021 Sparksuite):
+https://github.com/sparksuite/simple-html-invoice-template
+
+Uo Automation Lab changed the typography, colours, language packs,
+tax-id fields and added a client-side calculator. Your invoice data
+stays in this browser; nothing is uploaded.
+
+This tool is a starting template, not legal or tax advice.
