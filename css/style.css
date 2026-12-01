@@ -38,9 +38,9 @@ a:hover { text-decoration: underline; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
 .brand-name { font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; }
 .brand-lab { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-nav { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.ghlink { font-size: .9rem; color: var(--muted); }
-.ghlink[aria-current="page"] { color: var(--text); }
+nav, .langs { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.ghlink, .lang-link { font-size: .9rem; color: var(--muted); }
+.ghlink[aria-current="page"], .lang-link[aria-current="page"] { color: var(--text); }
 
 main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
 .hero { text-align: center; padding: 12px 0 18px; }

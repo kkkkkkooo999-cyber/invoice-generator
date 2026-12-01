@@ -73,6 +73,24 @@ const I18N = {
     defaultRate: 0.10,
     honorific: "様",
   },
+  pt: {
+    locale: "pt-BR", currency: "BRL", currencyName: "BRL", round: 2,
+    invoiceTitle: "FATURA", quoteTitle: "ORÇAMENTO",
+    brandTag: "Modelos de documentos",
+    from: "Emitente", toInvoice: "Cliente", toQuote: "Cliente",
+    numberInvoice: "Número da fatura", numberQuote: "Número do orçamento",
+    dateInvoice: "Data da fatura", dateQuote: "Data do orçamento",
+    dueInvoice: "Vencimento", dueQuote: "Válido até",
+    currency: "Moeda", taxId: "CNPJ / CPF", taxId2: "",
+    clientTaxId: "CNPJ / CPF do cliente",
+    exempt: "Isento de imposto?",
+    colNum: "#", colDesc: "Descrição", colQty: "Qtd", colPrice: "Preço unitário", colAmount: "Valor",
+    subtotal: "Subtotal", taxRate: "Alíquota", tax: "Imposto", total: "Total",
+    notes: "Observações", payment: "Pagamento",
+    disclaimer: "Este é um modelo inicial, não um aconselhamento jurídico ou fiscal. Não é uma nota fiscal brasileira. As regras de faturamento variam conforme o país. Seus dados ficam neste navegador.",
+    addRow: "Adicionar linha",
+    defaultRate: 0,
+  },
 };
 
 const SAMPLE = {
@@ -300,10 +318,35 @@ function loadSample() {
   renderItems();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function pageLocale() {
+  const raw = (document.body.dataset.locale || document.documentElement.lang || "en").toLowerCase();
+  if (raw === "pt-br" || raw === "pt") return "pt";
+  if (I18N[raw]) return raw;
+  return "en";
+}
+
+function init() {
+  if (init.done) return;
+  init.done = true;
+  const lang = pageLocale();
+  state.lang = lang;
+  const pack = I18N[lang];
+  state.rate = pack.defaultRate;
   el("date").value = todayPlus(0);
   el("due").value = todayPlus(14);
-  el("rate").value = "10";
+  if (el("lang").querySelector(`option[value="${lang}"]`)) el("lang").value = lang;
+  el("rate").value = String(round(pack.defaultRate * 100, 2));
   bind();
-  loadSample();
-});
+  if (lang === "en") {
+    loadSample();
+  } else {
+    state.items = [{ desc: "", qty: 1, price: 0 }];
+    applyLabels();
+    renderItems();
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+}
+init();
